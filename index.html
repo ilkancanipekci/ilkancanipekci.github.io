@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>İlkan Can İpekçi</title>
-<meta name="claude:search" content="Personal academic website of a psychosocial researcher working on trauma and mental health among marginalized groups, psychoanalysis, culture and memory. Its centrepiece is an interactive network where six academic fields sit around a ring and every publication and talk is a point pulled towards the fields it draws on; choosing a research thread filters the publications and talks below. Also includes a biography, the Q-PSY Lab, teaching, education and contact details.">
+<meta name="claude:search" content="Personal academic website of a psychosocial researcher working on trauma and mental health among marginalized groups, psychoanalysis, culture and memory. Its centrepiece is an interactive network where six academic fields sit around a ring and every publication and talk is a point pulled towards the fields it draws on; choosing a research area filters the publications and talks below. Also includes a biography, the Q-PSY Lab, teaching, education and contact details.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&display=swap" rel="stylesheet">
@@ -115,12 +115,12 @@ a:focus-visible,button:focus-visible,[role=button]:focus-visible{outline:2px sol
   <div class="wrap">
     <div class="wbar">
       <h2>The work, across fields <span id="wcount"></span></h2>
-      <div class="legend" id="legend" role="group" aria-label="Show one research thread"></div>
+      <div class="legend" id="legend" role="group" aria-label="Show one research area"></div>
     </div>
     <p class="journey">My academic journey is a constellation of crossings, where moments of movement and moments of rest have both carried me towards the next destination.</p>
-    <div class="fig" id="fig"><svg id="viz" role="img" aria-label="Timeline of publications and talks, on four research threads"></svg></div>
+    <div class="fig" id="fig"><svg id="viz" role="img" aria-label="Timeline of publications and talks, in four research areas"></svg></div>
     <div class="tip" id="tip" aria-live="polite" hidden></div>
-    <p class="hint">Six fields sit around the edge, and every work is pulled towards the fields it draws on. Large points are publications, small ones talks. Hover or tap a field or a point; choose a thread to filter the whole page.</p>
+    <p class="hint">Six fields sit around the edge, and every work is pulled towards the fields it draws on. Large points are publications, small ones talks. Hover or tap a field or a point; choose a research area to filter the whole page.</p>
   </div>
 </section>
 
@@ -167,8 +167,8 @@ a:focus-visible,button:focus-visible,[role=button]:focus-visible{outline:2px sol
 </style>
 <section class="sec threads" id="threads">
   <div class="wrap">
-    <h2>Four research threads</h2>
-    <p class="lede">One question across methods: how does the social get inside us, and how do people live with what it leaves behind? Choose a thread to filter the timeline, publications and talks.</p>
+    <h2>Four research areas</h2>
+    <p class="lede">One question across methods: how does the social get inside us, and how do people live with what it leaves behind? Choose an area to filter the network, publications and talks.</p>
     <div class="tg" id="tg"></div>
   </div>
 </section>
@@ -590,7 +590,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
   const pl = document.getElementById('pl'), tl = document.getElementById('tl');
   const renderLists = () => {
     const ps = pubs.filter(w => (!theme || w.t === theme) && (ptype === 'all' || w.k === ptype));
-    pl.innerHTML = ps.length ? ps.map(w => '<li><div class="y">' + w.s + '<span>' + (w.kl || KL[w.k]) + '</span></div><div><div class="t">' + (w.u ? '<a href="' + w.u + '">' + w.title + '</a>' : w.title) + '</div><div class="m">' + w.v + '</div><div class="tags"><span class="th" style="--c:' + TH[w.t].c + '"><b></b>' + TH[w.t].short + '</span>' + (w.ix ? '<span>' + w.ix + '</span>' : '') + '</div></div></li>').join('') : '<li><span class="empty">Nothing of this type in this thread yet.</span></li>';
+    pl.innerHTML = ps.length ? ps.map(w => '<li><div class="y">' + w.s + '<span>' + (w.kl || KL[w.k]) + '</span></div><div><div class="t">' + (w.u ? '<a href="' + w.u + '">' + w.title + '</a>' : w.title) + '</div><div class="m">' + w.v + '</div><div class="tags"><span class="th" style="--c:' + TH[w.t].c + '"><b></b>' + TH[w.t].short + '</span>' + (w.ix ? '<span>' + w.ix + '</span>' : '') + '</div></div></li>').join('') : '<li><span class="empty">Nothing of this type in this area yet.</span></li>';
     const ts = talks.filter(w => !theme || w.t === theme);
     tl.innerHTML = ts.map(w => '<li><div class="y" style="--c:' + TH[w.t].c + '"><b></b>' + w.s + '</div><div><div class="t">' + w.title + '</div><div class="v">' + w.v + '</div></div></li>').join('');
     const clear = '<button type="button" data-clear="1">Show all</button>';
